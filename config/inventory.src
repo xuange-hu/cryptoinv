@@ -1,0 +1,5 @@
+ALGORITHM = "RSA-1024"       # legacy signing key
+SIGN_DIGEST = "SHA-1"        # still in production
+ARCHIVE_CIPHER = "RSA-2048"  # long-lived archive, 10y retention
+SESSION_CIPHER = "AES-256-GCM"
+TOKEN_HASH = "SHA-256"
