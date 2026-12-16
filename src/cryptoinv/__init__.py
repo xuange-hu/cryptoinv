@@ -36,9 +36,8 @@ def audit_text(text: str, source: str = "inventory.src") -> Report:
         if PQC.search(line):
             pqc_seen = True
         if BROKEN.search(line):
-            rid = "CI003" if WEAK_DIGEST.search(line) else "CI001"
-            findings.append(make(RULE_BY_ID, source, idx, rid, line.strip()[:120]))
-        elif WEAK_DIGEST.search(line):
+            findings.append(make(RULE_BY_ID, source, idx, "CI001", line.strip()[:120]))
+        if WEAK_DIGEST.search(line) and not BROKEN.search(line):
             findings.append(make(RULE_BY_ID, source, idx, "CI003", line.strip()[:120]))
         elif CLASSICAL_STRONG.search(line) and LONG_LIVED.search(line):
             findings.append(make(RULE_BY_ID, source, idx, "CI002", line.strip()[:120]))
