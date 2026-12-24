@@ -6,20 +6,26 @@
 
 ```bash
 cd cryptoinv
-python -m pip install -e .
+python -m pip install "cryptoinv @ git+https://github.com/xuange-hu/cryptoinv@v1"
 python -m cryptoinv --source config/inventory.src
 python -m cryptoinv --source config/inventory.src --format json
 python -m cryptoinv --source config/inventory.src --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 cryptoinv report
-  scanned   : 6
-  findings  : 3
-  [critical  ] CI001 inventory.src:1 broken classical algorithm
-             evidence: ALGORITHM = "RSA-1024"
+  scanned   : 5
+  findings  : 4
+  [critical] CI001 inventory.src:1 broken classical algorithm
+             evidence: ALGORITHM = "RSA-1024"       # legacy signing key
+  [high    ] CI004 inventory.src:1 no post-quantum algorithm anywhere
+             evidence: no ML-KEM/ML-DSA/Kyber/Dilithium/Falcon/SPHINCS token found
+  [high    ] CI002 inventory.src:3 classical crypto on long-lived data
+             evidence: ARCHIVE_CIPHER = "RSA-2048"  # long-lived archive, 10y retention
+  [medium  ] CI003 inventory.src:2 weak signature digest
+             evidence: SIGN_DIGEST = "SHA-1"        # still in production
 ```
 
 ## 规则表
