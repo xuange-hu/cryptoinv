@@ -1,5 +1,8 @@
 # cryptoinv
 
+
+[![ci](https://github.com/xuange-hu/cryptoinv/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/cryptoinv/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/cryptoinv/releases/tag/v1)
+
 **NSA/CISA 12-02 要求「立即盘点密码依赖项」。cryptoinv 逐行定位 RSA-1024、SHA-1、P-256,并按长期留存风险分级,让盘点结果能直接排期。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
